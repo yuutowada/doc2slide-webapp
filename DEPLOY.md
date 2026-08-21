@@ -17,6 +17,30 @@
 
 ---
 
+## 実際のデプロイ結果（自動デプロイ履歴）
+
+| サービス | 状態 | URL |
+|----------|------|-----|
+| GitHub リポジトリ | 作成済み・push 済み | https://github.com/yuutowada/doc2slide-webapp |
+| Render バックエンド | **要支払情報** | `https://doc2slide-api.onrender.com`（未作成） |
+| Vercel フロントエンド | デプロイ済み・公開中 | https://doc2slide-webapp-m1ililrig-yutowada.vercel.app |
+
+### 動作確認結果
+
+- フロントエンド URL: HTTP 200（SSO 保護を無効化して公開済み）
+- バックエンド `/api/health`: Render サービス未作成のため確認不可
+
+### Render デプロイがブロックされた理由
+
+Render API で `doc2slide-api` サービスを作成しようとしたところ、**「Payment information is required to complete this request」** エラーが返されました。Render の無料 Web Service を作成するにも、現在はクレジットカード等の支払情報登録が必要です。Render ダッシュボードの [Billing](https://dashboard.render.com/billing) から支払情報を登録後、以下のいずれかでデプロイを完了できます。
+
+1. Render ダッシュボードから手動で Web Service を作成する（本ドキュメントの手順に従う）
+2. 支払情報登録後、再度 API または Blueprint からサービスを作成する
+
+Render サービス作成後は、Vercel 側の `VITE_API_BASE_URL` 環境変数を実際の Render URL に更新し、再デプロイしてください。
+
+---
+
 ## 必要なアカウント
 
 - [GitHub](https://github.com/)

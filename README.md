@@ -2,6 +2,16 @@
 
 PDF / Word 文書（企画書・論文など）をアップロードすると、AI が内容を解析・要約し、PowerPoint スライドと発表用原稿を自動生成する Web アプリケーションです。
 
+## 公開 URL
+
+| サービス | 状態 | URL |
+|----------|------|-----|
+| GitHub リポジトリ | 作成済み・push 済み | https://github.com/yuutowada/doc2slide-webapp |
+| Vercel フロントエンド | 公開中 | https://doc2slide-webapp-m1ililrig-yutowada.vercel.app |
+| Render バックエンド | **要支払情報** | `https://doc2slide-api.onrender.com`（未作成） |
+
+> Render サービスの作成にはクレジットカード登録が必要でした。Render ダッシュボードで支払情報を登録後、手動または Blueprint でバックエンドをデプロイしてください。デプロイ後は Vercel プロジェクトの `VITE_API_BASE_URL` を実際の Render URL に更新してください。
+
 ## 機能一覧
 
 - **ファイルアップロード**: PDF (`.pdf`)、Word (`.docx`) に対応
