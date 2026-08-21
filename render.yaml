@@ -26,7 +26,7 @@ services:
       # CORS 許可オリジン。フロントエンド（Vercel）のドメイン確定後に更新する。
       # 複数指定する場合はカンマ区切り。
       - key: CORS_ORIGINS
-        value: ""
+        value: "https://doc2slide-webapp-m1ililrig-yutowada.vercel.app,http://localhost:5173"
       # ファイル保存先。Render 無料版ではローカルファイルは再起動で消える。
       # Render Disk や S3 を利用する場合はここをマウントポイントに変更する。
       - key: UPLOAD_DIR
