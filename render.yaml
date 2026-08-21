@@ -1,0 +1,45 @@
+# Render Blueprint for Doc2Slide backend
+# このファイルをリポジトリルートに置くことで、Render ダッシュボードから
+# "Blueprint" 経由でサービスを作成できます。
+#
+# 使い方:
+# 1. Render ダッシュボードで "Blueprints" -> "New Blueprint Instance" を選択
+# 2. このリポジトリを選択すると、以下の設定で Web サービスが作成される
+# 3. 作成後、ダッシュボードで機密の環境変数（OPENAI_API_KEY など）を追加
+
+services:
+  - type: web
+    name: doc2slide-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Render のポートと合わせる（Procfile / runtime.txt も併せて確認可）
+      - key: PORT
+        value: "8000"
+      # CORS 許可オリジン。フロントエンド（Vercel）のドメイン確定後に更新する。
+      # 複数指定する場合はカンマ区切り。
+      - key: CORS_ORIGINS
+        value: ""
+      # ファイル保存先。Render 無料版ではローカルファイルは再起動で消える。
+      # Render Disk や S3 を利用する場合はここをマウントポイントに変更する。
+      - key: UPLOAD_DIR
+        value: "/tmp/doc2slide/uploads"
+      - key: OUTPUT_DIR
+        value: "/tmp/doc2slide/outputs"
+      # アップロードファイルサイズ上限（20MB）
+      - key: MAX_FILE_SIZE
+        value: "20971520"
+      # LLM 設定（API キーはダッシュボードで秘密情報として追加）
+      - key: LLM_PROVIDER
+        value: "openai"
+      - key: OPENAI_MODEL
+        value: "gpt-4o"
+      - key: ANTHROPIC_MODEL
+        value: "claude-3-5-sonnet-20241022"

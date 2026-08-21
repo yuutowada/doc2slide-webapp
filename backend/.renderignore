@@ -1,0 +1,25 @@
+# Render ビルド時にアップロードしない開発用ファイル
+.venv/
+venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# 入出力ディレクトリ（再起動で失われるため本番では永続ストレージを検討）
+uploads/
+outputs/
+
+# 環境変数 / 秘密情報
+.env
+.env.local
+.env.*.local
+
+# テストデータ
+tests/
+
+# ツール / IDE
+.vscode/
+.idea/
+.DS_Store
