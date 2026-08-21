@@ -8,9 +8,9 @@ PDF / Word 文書（企画書・論文など）をアップロードすると、
 |----------|------|-----|
 | GitHub リポジトリ | 作成済み・push 済み | https://github.com/yuutowada/doc2slide-webapp |
 | Vercel フロントエンド | 公開中 | https://doc2slide-webapp-m1ililrig-yutowada.vercel.app |
-| Render バックエンド | **要支払情報** | `https://doc2slide-api.onrender.com`（未作成） |
+| Render バックエンド | デプロイ済み・公開中 | https://doc2slide-api.onrender.com |
 
-> Render サービスの作成にはクレジットカード登録が必要でした。Render ダッシュボードで支払情報を登録後、手動または Blueprint でバックエンドをデプロイしてください。デプロイ後は Vercel プロジェクトの `VITE_API_BASE_URL` を実際の Render URL に更新してください。
+> Render サービスは `doc2slide-api` として作成済みです。フロントエンドは `VITE_API_BASE_URL=https://doc2slide-api.onrender.com` で再デプロイされています。
 
 ## 機能一覧
 
